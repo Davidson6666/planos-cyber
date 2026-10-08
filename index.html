@@ -81,7 +81,7 @@
         <aside class="calc" data-hero-card aria-labelledby="calc-title">
           <div class="calc-inner">
             <h2 class="calc-title" id="calc-title">Simule seu investimento</h2>
-            <p class="calc-sub">Quantos equipamentos a sua empresa tem?</p>
+            <p class="calc-sub">Quantos equipamentos a sua empresa tem? Os planos começam em 5.</p>
 
             <div class="calc-qty">
               <button type="button" class="qty-btn" id="qty-minus" aria-label="Diminuir quantidade" data-i="minus"></button>
@@ -92,10 +92,10 @@
               <button type="button" class="qty-btn" id="qty-plus" aria-label="Aumentar quantidade" data-i="plus"></button>
             </div>
 
-            <input class="range" id="qty-range" type="range" min="1" max="60" value="12" aria-label="Quantidade de equipamentos" />
+            <input class="range" id="qty-range" type="range" min="5" max="60" value="12" aria-label="Quantidade de equipamentos" />
 
             <ul class="calc-rows" id="calc-rows"></ul>
-            <p class="calc-note">Estimativa mensal. O valor final é confirmado pela equipe.</p>
+            <p class="calc-note">Estimativa mensal, a partir de 5 equipamentos. O valor final é confirmado pela equipe.</p>
           </div>
         </aside>
       </div>
@@ -243,9 +243,10 @@
         <div class="plans-head">
           <h2 class="h2" data-split>Planos para sua empresa</h2>
           <p class="sub" data-reveal>Suporte técnico contínuo, com cobertura que cresce junto com a sua operação.</p>
+          <p class="plans-min" data-reveal>Contratação a partir de 5 equipamentos</p>
         </div>
         <div class="plans" id="plans"></div>
-        <p class="plans-note" data-reveal>*por equipamento: valores calculados por dispositivo atendido.</p>
+        <p class="plans-note" data-reveal>*por equipamento: valores calculados por dispositivo atendido, com contratação a partir de 5 equipamentos.</p>
       </div>
     </section>
 
@@ -331,8 +332,9 @@
           <p class="field-error" aria-live="polite" data-error="phone"></p>
         </div>
         <div class="field field-wide">
-          <label for="f-qty">Quantidade aproximada de equipamentos</label>
-          <input id="f-qty" name="qty" type="number" inputmode="numeric" autocomplete="off" min="1" max="999" />
+          <label for="f-qty">Quantidade de equipamentos (mínimo 5)</label>
+          <input id="f-qty" name="qty" type="number" inputmode="numeric" autocomplete="off" min="5" max="999" />
+          <p class="field-error" aria-live="polite" data-error="qty"></p>
         </div>
         <button type="submit" class="btn btn-primary btn-block">
           Continuar no WhatsApp

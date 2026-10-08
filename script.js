@@ -4,7 +4,7 @@ const PLANS = [
   {
     id: "essencial",
     name: "Essencial",
-    price: [57, 90],
+    price: [79, 90],
     description: "Suporte remoto ilimitado para empresas em crescimento.",
     details:
       "Para quem ainda não tem um processo estruturado de TI e sente que os problemas se acumulam sem prioridade clara. Na prática: abertura de chamado ilimitada por e-mail/WhatsApp, com atendimento remoto sem custo adicional por chamado. Fazemos o levantamento e a organização física dos equipamentos existentes (cabos, rede, etiquetagem), e aplicamos uma rotina básica de manutenção preventiva mensal, pra evitar que travamentos e lentidão virem parada de trabalho. Cobre também a configuração de impressoras compartilhadas e suporte à conta de e-mail corporativa. As 2 visitas técnicas mensais incluídas são reservadas pra o que exige presença física (troca de peça, cabeamento, instalação).",
@@ -21,7 +21,7 @@ const PLANS = [
   {
     id: "profissional",
     name: "Profissional",
-    price: [79, 90],
+    price: [94, 90],
     featured: true,
     description: "Tudo do Essencial, com maior cobertura operacional e segurança.",
     details:
@@ -40,7 +40,7 @@ const PLANS = [
   {
     id: "premium",
     name: "Premium",
-    price: [99, 90],
+    price: [114, 90],
     description: "Gestão completa com governança, backup e suporte premium.",
     details:
       "Pensado pra empresas onde perder dados ou ficar exposto legalmente não é uma opção. Cobre tudo do Profissional, e adiciona backup em nuvem com testes reais de restauração periódicos: não adianta ter backup se, na hora H, o arquivo não abre ou não restaura. Firewall gerenciado além do antivírus, e consultoria de adequação à LGPD (o que muitas empresas pequenas ainda deixam passar e pode gerar multa). Governança de TI significa que temos visibilidade e relatório do que está acontecendo na sua infraestrutura, não só reação a problema. 8 visitas técnicas mensais e prioridade de atendimento acima dos outros planos.",
@@ -102,13 +102,13 @@ function renderPlans() {
         </div>
         <p class="plan-desc">${p.description}</p>
         <div class="price">
-          <span class="sr">${brl.format(p.value)} por mês, por equipamento</span>
+          <span class="sr">${brl.format(p.value)} por mês, por equipamento, a partir de 5 equipamentos</span>
           <span class="price-cur" aria-hidden="true">R$</span>
           <span class="price-int" aria-hidden="true" data-count="${p.price[0]}">${p.price[0]}</span>
           <span class="price-dec" aria-hidden="true">,${p.price[1]}</span>
           <span class="price-per" aria-hidden="true">/mês</span>
         </div>
-        <p class="price-note">por equipamento</p>
+        <p class="price-note">por equipamento, a partir de 5 equipamentos</p>
         <div class="plan-divider"></div>
         <ul class="features">
           ${p.inherits ? `<li class="inherit">${p.inherits}</li>` : ""}
@@ -158,9 +158,9 @@ function renderCalcRows() {
 }
 
 function setQty(n) {
-  qty = clamp(Math.round(n) || 1, 1, 60);
+  qty = clamp(Math.round(n) || 5, 5, 60);
   qtyRange.value = qty;
-  qtyRange.style.setProperty("--p", ((qty - 1) / 59) * 100 + "%");
+  qtyRange.style.setProperty("--p", ((qty - 5) / 55) * 100 + "%");
   qtyOut.textContent = qty;
   PLANS.forEach((p) => {
     const el = $(`[data-amt="${p.id}"]`);
@@ -198,7 +198,7 @@ function openDetails(plan) {
   currentPlan = plan;
   $("#detail-kicker").textContent = plan.featured ? "Plano mais popular" : "Plano";
   $("#detail-title").textContent = plan.name;
-  $("#detail-price").innerHTML = `<strong>${brl.format(plan.value)}</strong> por mês, por equipamento`;
+  $("#detail-price").innerHTML = `<strong>${brl.format(plan.value)}</strong> por mês, por equipamento (a partir de 5 equipamentos)`;
   $("#detail-text").textContent = plan.details;
   const items = (plan.inherits ? [plan.inherits.replace(", mais:", "")] : []).concat(plan.features);
   $("#detail-features").innerHTML = items.map((f) => `<li><span class="fi">${svg("check")}</span><span>${f}</span></li>`).join("");
@@ -253,6 +253,14 @@ form.addEventListener("submit", (e) => {
       firstInvalid = firstInvalid || input;
     }
   });
+  const qtyInput = form.elements.qty;
+  const qtyBad = qtyInput.value.trim() !== "" && +qtyInput.value < 5;
+  qtyInput.classList.toggle("is-invalid", qtyBad);
+  $('[data-error="qty"]', form).textContent = qtyBad ? "A contratação começa em 5 equipamentos." : "";
+  if (qtyBad) {
+    ok = false;
+    firstInvalid = firstInvalid || qtyInput;
+  }
   if (!ok) return void firstInvalid.focus();
 
   const v = (k) => form.elements[k].value.trim();
