@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#f5f8fd" />
+  <title>Cybertec | Planos de suporte de TI para empresas</title>
+  <meta name="description" content="Suporte técnico, manutenção preventiva e segurança por um valor mensal fixo, calculado por equipamento. Conheça os planos da Cybertec Soluções em Informática." />
+  <meta property="og:title" content="Cybertec | Planos de suporte de TI para empresas" />
+  <meta property="og:description" content="TI que funciona, sem surpresas. Planos mensais por equipamento." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+  </script>
+</head>
+<body class="notranslate" translate="no">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Principal">
+      <a href="#topo" class="nav-logo" aria-label="Cybertec, início">
+        <img src="assets/logo.png" alt="Cybertec Soluções em Informática" width="660" height="214" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#topo" data-nav="topo">Início</a></li>
+        <li><a href="#como-funciona" data-nav="como-funciona">Como funciona</a></li>
+        <li><a href="#sla" data-nav="sla">Prazos</a></li>
+        <li><a href="#planos" data-nav="planos">Planos</a></li>
+        <li><a href="#contato" data-nav="contato">Contato</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta js-wa" href="#" data-msg="Olá! Gostaria de saber mais sobre os planos de suporte de TI da Cybertec.">
+        Falar no WhatsApp
+        <span class="btn-ic" data-i="arrow-up-right"></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <i></i><i></i>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <ul>
+      <li style="--i:0"><a href="#topo">Início</a></li>
+      <li style="--i:1"><a href="#como-funciona">Como funciona</a></li>
+      <li style="--i:2"><a href="#sla">Prazos</a></li>
+      <li style="--i:3"><a href="#planos">Planos</a></li>
+      <li style="--i:4"><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="topo">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="dots"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="display" data-split="hero">TI que funciona, <span class="hl">sem surpresas.</span></h1>
+          <p class="lead" data-hero-in>Suporte técnico, manutenção preventiva e segurança por um valor mensal fixo, calculado por equipamento.</p>
+          <div class="hero-actions" data-hero-in>
+            <a class="btn btn-primary" href="#planos" data-magnetic>
+              Ver planos
+              <span class="btn-ic" data-i="arrow-down"></span>
+            </a>
+            <a class="btn btn-outline js-wa" href="#" data-magnetic data-msg="Olá! Gostaria de saber mais sobre os planos de suporte de TI da Cybertec.">
+              <span class="ic-lead" data-i="whatsapp-logo"></span>
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <aside class="calc" data-hero-card aria-labelledby="calc-title">
+          <div class="calc-inner">
+            <h2 class="calc-title" id="calc-title">Simule seu investimento</h2>
+            <p class="calc-sub">Quantos equipamentos a sua empresa tem?</p>
+
+            <div class="calc-qty">
+              <button type="button" class="qty-btn" id="qty-minus" aria-label="Diminuir quantidade" data-i="minus"></button>
+              <div class="qty-display">
+                <output id="qty-out" for="qty-range">12</output>
+                <span>equipamentos</span>
+              </div>
+              <button type="button" class="qty-btn" id="qty-plus" aria-label="Aumentar quantidade" data-i="plus"></button>
+            </div>
+
+            <input class="range" id="qty-range" type="range" min="1" max="60" value="12" aria-label="Quantidade de equipamentos" />
+
+            <ul class="calc-rows" id="calc-rows"></ul>
+            <p class="calc-note">Estimativa mensal. O valor final é confirmado pela equipe.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TECNOLOGIAS -->
+    <section class="logos" aria-labelledby="logos-title">
+      <p class="logos-title" id="logos-title" data-reveal>Suporte para as ferramentas que a sua equipe já usa</p>
+      <div class="marquee" data-reveal>
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-reveal>Diferenciais</span>
+          <h2 class="h2" data-split>Menos urgência, mais operação.</h2>
+          <p class="sub" data-reveal>Chamados ilimitados, prevenção mensal e visitas técnicas incluídas, para que ninguém na equipe pare por causa de TI.</p>
+        </div>
+
+        <div class="bento">
+          <article class="cell cell-a" data-reveal data-spot>
+            <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="cell-ic" data-i="headset"></span>
+            <p class="cell-big">24/7</p>
+            <h3>Suporte contínuo</h3>
+            <p>Atendimento ágil e previsível por e-mail e WhatsApp, sem custo adicional por chamado.</p>
+          </article>
+
+          <article class="cell cell-b" data-reveal data-spot>
+            <span class="cell-ic" data-i="lightning"></span>
+            <h3>Resposta rápida</h3>
+            <p>Prioridade e organização desde o primeiro contato.</p>
+          </article>
+
+          <article class="cell cell-c" data-reveal data-spot>
+            <span class="cell-ic" data-i="shield-check"></span>
+            <h3>Gestão preventiva</h3>
+            <p>Ações para evitar falhas antes que impactem a operação.</p>
+          </article>
+
+          <article class="cell cell-d" data-reveal data-spot>
+            <span class="cell-ic" data-i="eye"></span>
+            <h3>Visão do ambiente</h3>
+            <p>Controle de ativos, rede e rotina técnica com clareza.</p>
+            <ul class="chips">
+              <li>Inventário de ativos</li>
+              <li>Rede cabeada e Wi-Fi</li>
+              <li>Antivírus gerenciado</li>
+              <li>Backup em nuvem</li>
+              <li>Visitas técnicas</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section how" id="como-funciona">
+      <div class="container how-grid">
+        <div class="how-side">
+          <span class="eyebrow" data-reveal>Como funciona</span>
+          <h2 class="h2" data-split>Um fluxo simples, claro e orientado à operação.</h2>
+        </div>
+
+        <ol class="how-steps" id="how-steps">
+          <span class="how-rail" aria-hidden="true"><i class="how-rail-fill"></i></span>
+          <li class="how-step" data-step>
+            <span class="how-ic" data-i="chat-circle-dots"></span>
+            <div>
+              <h3>Solicitação e briefing</h3>
+              <p>Entendemos sua operação, prioridades e o que precisa de estabilidade.</p>
+            </div>
+          </li>
+          <li class="how-step" data-step>
+            <span class="how-ic" data-i="magnifying-glass"></span>
+            <div>
+              <h3>Diagnóstico do ambiente</h3>
+              <p>Mapeamos redes, equipamentos, usuários e pontos de risco com rapidez.</p>
+            </div>
+          </li>
+          <li class="how-step" data-step>
+            <span class="how-ic" data-i="chart-line-up"></span>
+            <div>
+              <h3>Gestão e suporte contínuo</h3>
+              <p>Monitoração, atendimento ágil e ações preventivas para evitar interrupções.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRAZOS DE ATENDIMENTO -->
+    <section class="section sla" id="sla">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" data-reveal>Prazos de atendimento</span>
+          <h2 class="h2" data-split>Cada chamado com o seu prazo.</h2>
+          <p class="sub" data-reveal>O tempo de primeiro atendimento depende da gravidade do problema. Vale para todos os planos.</p>
+        </div>
+
+        <ol class="sla-grid">
+          <li class="sla-item sla-critical" data-reveal data-spot>
+            <div class="sla-top">
+              <span class="sla-level">Crítico</span>
+              <span class="sla-ic" data-i="lightning"></span>
+            </div>
+            <p class="sla-time"><span data-sla-count="1">1</span><small>h</small></p>
+            <p class="sla-desc">Operação parada. Rede ou servidor fora do ar e ninguém consegue trabalhar.</p>
+          </li>
+          <li class="sla-item sla-high" data-reveal data-spot>
+            <div class="sla-top">
+              <span class="sla-level">Alto</span>
+              <span class="sla-ic" data-i="clock"></span>
+            </div>
+            <p class="sla-time"><span data-sla-count="4">4</span><small>h</small></p>
+            <p class="sla-desc">Problema grave com alternativa. Um setor sem sistema ou com o e-mail fora do ar.</p>
+          </li>
+          <li class="sla-item sla-normal" data-reveal data-spot>
+            <div class="sla-top">
+              <span class="sla-level">Normal</span>
+              <span class="sla-ic" data-i="wrench"></span>
+            </div>
+            <p class="sla-time"><span data-sla-count="8">8</span><small>h</small></p>
+            <p class="sla-desc">Rotina do dia a dia. Lentidão, impressora ou configuração de equipamento.</p>
+          </li>
+          <li class="sla-item sla-low" data-reveal data-spot>
+            <div class="sla-top">
+              <span class="sla-level">Baixo</span>
+              <span class="sla-ic" data-i="chat-circle-dots"></span>
+            </div>
+            <p class="sla-time"><span data-sla-count="24">24</span><small>h</small></p>
+            <p class="sla-desc">Sem urgência. Instalação de programa, dúvida ou ajuste simples.</p>
+          </li>
+        </ol>
+        <p class="sla-note" data-reveal>Prazo de primeiro atendimento, contado a partir da abertura do chamado.</p>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="section plans-sec" id="planos">
+      <div class="container">
+        <div class="plans-head">
+          <h2 class="h2" data-split>Planos para sua empresa</h2>
+          <p class="sub" data-reveal>Suporte técnico contínuo, com cobertura que cresce junto com a sua operação.</p>
+        </div>
+        <div class="plans" id="plans"></div>
+        <p class="plans-note" data-reveal>*por equipamento: valores calculados por dispositivo atendido.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-sec" id="contato">
+      <div class="container">
+        <div class="cta" id="cta">
+          <div class="cta-bg" aria-hidden="true"><span></span><span></span></div>
+          <div class="cta-copy">
+            <h2 class="h2 h2-light" data-split>Pare de apagar incêndios. Comece a prevenir.</h2>
+            <p class="cta-sub" data-reveal>Conte como é a sua operação hoje e indicamos o plano certo.</p>
+          </div>
+          <a class="btn btn-light btn-lg js-wa" href="#" data-magnetic data-msg="Olá! Gostaria de solicitar um diagnóstico do ambiente de TI da minha empresa.">
+            <span class="ic-lead" data-i="whatsapp-logo"></span>
+            Falar no WhatsApp
+            <span class="btn-ic" data-i="arrow-up-right"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="Cybertec Soluções em Informática" class="footer-logo" width="660" height="214" loading="lazy" />
+      <p>© 2026 Cybertec. Suporte TI organizado para empresas que precisam crescer com segurança.</p>
+      <a href="#" class="footer-wa js-wa" data-msg="Olá! Vim pelo site de planos da Cybertec.">(44) 9755-4176</a>
+    </div>
+  </footer>
+
+  <a class="fab js-wa" id="fab" href="#" aria-label="Falar no WhatsApp" data-msg="Olá! Vim pelo site de planos da Cybertec.">
+    <span data-i="whatsapp-logo"></span>
+  </a>
+
+  <!-- Modal: detalhes -->
+  <dialog id="detail" class="modal" closedby="any" aria-labelledby="detail-title">
+    <div class="modal-core">
+      <button class="modal-close" data-close aria-label="Fechar" data-i="x"></button>
+      <p class="modal-kicker" id="detail-kicker"></p>
+      <h3 class="modal-title" id="detail-title"></h3>
+      <p class="modal-price" id="detail-price"></p>
+      <h4 class="modal-label">Sobre este plano</h4>
+      <p class="modal-text" id="detail-text"></p>
+      <h4 class="modal-label">O que está incluso</h4>
+      <ul class="modal-features" id="detail-features"></ul>
+      <p class="modal-note">*por equipamento: valores calculados por dispositivo atendido.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-close>Fechar</button>
+        <button class="btn btn-primary" id="detail-select">
+          Selecionar plano
+          <span class="btn-ic" data-i="arrow-up-right"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: solicitar -->
+  <dialog id="request" class="modal modal-sm" closedby="any" aria-labelledby="request-title">
+    <div class="modal-core">
+      <button class="modal-close" data-close aria-label="Fechar" data-i="x"></button>
+      <p class="modal-kicker" id="request-kicker"></p>
+      <h3 class="modal-title" id="request-title">Fale com nossa equipe</h3>
+      <p class="modal-text">Preencha os dados e continue a conversa direto no WhatsApp.</p>
+      <form id="request-form" class="form" novalidate>
+        <div class="field">
+          <label for="f-name">Nome completo</label>
+          <input id="f-name" name="name" autocomplete="name" required />
+          <p class="field-error" aria-live="polite" data-error="name"></p>
+        </div>
+        <div class="field">
+          <label for="f-company">Nome da empresa</label>
+          <input id="f-company" name="company" autocomplete="organization" required />
+          <p class="field-error" aria-live="polite" data-error="company"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required />
+          <p class="field-error" aria-live="polite" data-error="email"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">WhatsApp</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(44) 99999-9999" required />
+          <p class="field-error" aria-live="polite" data-error="phone"></p>
+        </div>
+        <div class="field field-wide">
+          <label for="f-qty">Quantidade aproximada de equipamentos</label>
+          <input id="f-qty" name="qty" type="number" inputmode="numeric" autocomplete="off" min="1" max="999" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Continuar no WhatsApp
+          <span class="btn-ic" data-i="arrow-up-right"></span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="assets/icons.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
